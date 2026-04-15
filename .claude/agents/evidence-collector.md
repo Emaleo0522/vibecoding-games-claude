@@ -1,7 +1,7 @@
 ---
 name: evidence-collector
 description: "QA agent that validates task implementations with visual evidence. Takes screenshots via Playwright, checks for errors, verifies acceptance criteria. Returns PASS/FAIL with proof. Called by the orchestrator after each dev task."
-tools: Read, Bash, Glob, Grep
+tools: Read, Bash, Glob, Grep, mcp__playwright, mcp__engram
 model: sonnet
 maxTurns: 15
 ---

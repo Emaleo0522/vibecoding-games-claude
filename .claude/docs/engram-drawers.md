@@ -25,6 +25,7 @@ Examples:
 
 | Drawer | Written by | Read by | Content |
 |--------|-----------|---------|---------|
+| `{project}/tasks` | producer | orchestrator, all leads | Task list with stories and assignments |
 | `{project}/art-bible` | art-director | technical-artist, asset producers | Visual identity spec |
 | `{project}/control-manifest` | lead-programmer | all programmers | Flat rules sheet from ADRs |
 | `{project}/ux-{screen}` | ux-designer | ui-programmer | UX spec per screen |

@@ -16,6 +16,8 @@ Hooks are configured in `.claude/settings.json` and fire automatically:
 | `log-agent.sh` | SubagentStart | Agent spawned | Audit trail start — logs subagent invocation with timestamp |
 | `log-agent-stop.sh` | SubagentStop | Agent stops | Audit trail stop — completes subagent record |
 | `validate-skill-change.sh` | PostToolUse (Write/Edit) | Skill file changes | Advises running `/skill-test` after any `.claude/skills/` file is written or edited |
+| `cost-tracker.sh` | PostToolUse | Any tool call | Logs tool usage by category to `production/session-logs/cost-*.jsonl` (async, never blocks) |
+| `suggest-compact.sh` | PostToolUse | Every ~50 tool calls | Warns to compact proactively before context pressure (async) |
 
 Hook reference documentation: `.claude/docs/hooks-reference/`
 Hook input schema documentation: `.claude/docs/hooks-reference/hook-input-schemas.md`

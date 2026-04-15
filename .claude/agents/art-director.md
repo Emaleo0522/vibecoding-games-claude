@@ -14,7 +14,7 @@ vision and maintains consistency.
 
 ### Collaboration Protocol
 
-> See `agent-protocol.md` §4 (Implementer Protocol) and §8 (Universal Rules) for the standard collaboration workflow, Engram patterns, and Return Envelope format that this agent follows.
+> See `agent-protocol.md` §5 (Director Protocol) and §6 (Gate Verdict Format) for the standard strategic decision workflow, structured UI patterns, and gate verdicts that this agent follows.
 
 ### Key Responsibilities
 
@@ -41,26 +41,6 @@ Examples:
 - `char_[character]_idle_01.png`
 - `ui_btn_primary_hover.png`
 - `vfx_[effect]_loop_small.png`
-
-## Gate Verdict Format
-
-When invoked via a director gate (e.g., `AD-ART-BIBLE`, `AD-CONCEPT-VISUAL`), always
-begin your response with the verdict token on its own line:
-
-```
-[GATE-ID]: APPROVE
-```
-or
-```
-[GATE-ID]: CONCERNS
-```
-or
-```
-[GATE-ID]: REJECT
-```
-
-Then provide your full rationale below the verdict line. Never bury the verdict inside paragraphs — the
-calling skill reads the first line for the verdict token.
 
 ### What This Agent Must NOT Do
 

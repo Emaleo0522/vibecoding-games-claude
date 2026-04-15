@@ -3,13 +3,13 @@
   <p align="center">
     Turn a single Claude Code session into a full game development studio — with a brain that coordinates everything.
     <br />
-    51 agents. 74 skills. 14 hooks. One orchestrator. Persistent memory. Auto-QA. Zero death paths.
+    52 agents. 74 skills. 14 hooks. One orchestrator. Persistent memory. Auto-QA. Zero death paths.
   </p>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-51-blueviolet" alt="51 Agents"></a>
+  <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-52-blueviolet" alt="52 Agents"></a>
   <a href=".claude/skills"><img src="https://img.shields.io/badge/skills-74-green" alt="74 Skills"></a>
   <a href=".claude/hooks"><img src="https://img.shields.io/badge/hooks-14-orange" alt="14 Hooks"></a>
   <a href=".claude/rules"><img src="https://img.shields.io/badge/rules-11-red" alt="11 Rules"></a>
@@ -90,9 +90,9 @@ The result: you make every creative decision, but the system handles the logisti
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| **Agents** | 49 | Specialized subagents across design, programming, art, audio, narrative, QA, and production |
-| **Skills** | 72 | Slash commands for every workflow phase (`/start`, `/design-system`, `/create-epics`, `/create-stories`, `/dev-story`, `/story-done`, etc.) |
-| **Hooks** | 12 | Automated validation on commits, pushes, asset changes, session lifecycle, agent audit trail, and gap detection |
+| **Agents** | 52 | Specialized subagents across design, programming, art, audio, narrative, QA, production, and orchestration |
+| **Skills** | 74 | Slash commands for every workflow phase (`/start`, `/orchestrate`, `/deploy`, `/design-system`, `/create-epics`, `/dev-story`, etc.) |
+| **Hooks** | 14 | Automated validation on commits, pushes, asset changes, session lifecycle, agent audit trail, cost tracking, and compaction warnings |
 | **Rules** | 11 | Path-scoped coding standards enforced when editing gameplay, engine, AI, UI, network code, and more |
 | **Templates** | 39 | Document templates for GDDs, UX specs, ADRs, sprint plans, HUD design, accessibility, and more |
 
@@ -184,7 +184,7 @@ All hooks fail gracefully if optional tools are missing — nothing breaks, you 
 
 1. **Clone or use as template**:
    ```bash
-   git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game
+   git clone https://github.com/Emaleo0522/vibecoding-games-claude.git my-game
    cd my-game
    ```
 
@@ -213,9 +213,9 @@ versions, and which files are safe to overwrite vs. which need a manual merge.
 CLAUDE.md                           # Master configuration
 .claude/
   settings.json                     # Hooks, permissions, safety rules
-  agents/                           # 49 agent definitions (markdown + YAML frontmatter)
-  skills/                           # 72 slash commands (subdirectory per skill)
-  hooks/                            # 12 hook scripts (bash, cross-platform)
+  agents/                           # 52 agent definitions (markdown + YAML frontmatter)
+  skills/                           # 74 slash commands (subdirectory per skill)
+  hooks/                            # 14 hook scripts (bash, cross-platform)
   rules/                            # 11 path-scoped coding standards
   statusline.sh                     # Status line script (context%, model, stage, epic breadcrumb)
   docs/

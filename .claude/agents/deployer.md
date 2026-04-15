@@ -1,7 +1,7 @@
 ---
 name: deployer
 description: "Deploys game builds to distribution platforms (itch.io, Steam, web). Only acts with explicit user confirmation. Called by the orchestrator in Phase 7 (Release)."
-tools: Read, Bash, Write
+tools: Read, Bash, Write, mcp__engram
 model: sonnet
 maxTurns: 15
 ---

@@ -93,7 +93,7 @@ TRIGGER_EOF
 if [ -f "$STATE_FILE" ]; then
     PIPELINE_DIR=".pipeline"
     mkdir -p "$PIPELINE_DIR" 2>/dev/null || true
-    cp "$STATE_FILE" "$PIPELINE_DIR/pre-compact-snapshot.md" 2>/dev/null || true
+    cp "$STATE_FILE" "$PIPELINE_DIR/state.yaml" 2>/dev/null || true
 fi
 
 echo ""

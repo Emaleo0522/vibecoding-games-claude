@@ -10,9 +10,9 @@ pillars: []                   # max 5, from creative-director
 current_phase: "concept"
 phases_completed:
   concept: null               # observation_id or null
-  systems_design: null
-  technical_setup: null
-  pre_production: null
+  systems-design: null
+  technical-setup: null
+  pre-production: null
   production: null
   polish: null
   release: null

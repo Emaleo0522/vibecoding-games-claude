@@ -18,7 +18,7 @@ Every retry counter lives in the DAG State and has a hard cap that is NEVER over
 
 The orchestrator presents these options to the user:
 
-a) **Reassign** — Try a different agent (e.g., gameplay-programmer → engine-specialist)
+a) **Reassign** — Try a different agent (e.g., gameplay-programmer → godot/unity/unreal-specialist)
 b) **Decompose** — Break the task into smaller sub-tasks
 c) **Defer** — Skip this task, continue with others, come back later
 d) **Accept** — Mark as done with documented limitation
@@ -82,7 +82,7 @@ Step 3: If re-delegation also fails → STOP
 |-----------|-------------|-------------------|
 | Engram MCP | Timeout/unavailable | Switch to disk-only persistence |
 | Playwright | Not installed/crashes | Switch to code-only QA |
-| Build system | Compile errors | Route to build-resolver (if available) or report |
+| Build system | Compile errors | Report to user with error details and suggested fix |
 | External services | API errors | Retry once, then skip and note |
 
 ### Engram Degraded Mode

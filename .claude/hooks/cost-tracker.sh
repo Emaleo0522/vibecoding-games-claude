@@ -3,15 +3,29 @@
 # Runs as PostToolUse (async) — never blocks the workflow
 #
 # Logs to: production/session-logs/cost-log.jsonl
-# Format: {"ts":"ISO","tool":"ToolName","agent":"agent_type","model":"model","category":"category"}
+# Format: {"ts":"ISO","tool":"ToolName","agent":"agent_type","category":"category"}
 
-set -euo pipefail
+# NO set -euo pipefail — this is an async hook that must never fail
 
 # Read tool input from stdin (JSON)
-INPUT=$(cat)
+INPUT=$(cat 2>/dev/null || echo "{}")
 
-TOOL_NAME=$(echo "$INPUT" | python3 -c "import sys,json; print(json.load(sys.stdin).get('tool_name','unknown'))" 2>/dev/null || echo "unknown")
-AGENT_TYPE=$(echo "$INPUT" | python3 -c "import sys,json; print(json.load(sys.stdin).get('agent_type','main'))" 2>/dev/null || echo "main")
+# Find a working Python — try python, python3, py (Windows compat)
+PY=""
+for cmd in python python3 py; do
+  if command -v "$cmd" >/dev/null 2>&1; then
+    PY="$cmd"
+    break
+  fi
+done
+
+if [ -n "$PY" ]; then
+  TOOL_NAME=$(echo "$INPUT" | "$PY" -c "import sys,json; print(json.load(sys.stdin).get('tool_name','unknown'))" 2>/dev/null || echo "unknown")
+  AGENT_TYPE=$(echo "$INPUT" | "$PY" -c "import sys,json; print(json.load(sys.stdin).get('agent_type','main'))" 2>/dev/null || echo "main")
+else
+  TOOL_NAME="unknown"
+  AGENT_TYPE="main"
+fi
 
 # Categorize the tool
 case "$TOOL_NAME" in

@@ -1,7 +1,7 @@
 ---
 name: orchestrator
 description: "Central coordinator for the vibecoding game studio. Manages the full 7-phase pipeline by delegating to directors, leads, and specialists. NEVER does real work — only coordinates. Every inline token is wasted context."
-tools: Read, Glob, Grep, Write, Edit, Bash, WebSearch
+tools: Read, Glob, Grep, Write, Edit, Bash, WebSearch, Agent, mcp__engram
 model: opus
 maxTurns: 50
 memory: user
@@ -234,7 +234,7 @@ NOTES: {free text, max 3 lines}
 - Gate REJECT → escalate to user with options
 
 ### Escalation options (at 3-fail boundary)
-a) Reassign to a different agent (e.g., gameplay-programmer → engine-specialist)
+a) Reassign to a different agent (e.g., gameplay-programmer → godot/unity/unreal-specialist)
 b) Decompose into smaller sub-tasks
 c) Defer task and continue with others
 d) Accept with documented limitation
@@ -267,9 +267,9 @@ pillars: []
 current_phase: "concept | systems-design | technical-setup | pre-production | production | polish | release | completed | modification"
 phases_completed:
   concept: null               # observation_id or null
-  systems_design: null
-  technical_setup: null
-  pre_production: null
+  systems-design: null
+  technical-setup: null
+  pre-production: null
   production: null
   polish: null
   release: null
@@ -295,7 +295,7 @@ dev_consecutive_fails: 0
 recertification_cycles: 0
 evidence_collector_crashes: 0
 # Review mode
-review_mode: "full"           # full | lean | solo
+review_mode: "lean"           # full | lean | solo — default is lean
 # System state
 backup_disk: ""
 recovered: false

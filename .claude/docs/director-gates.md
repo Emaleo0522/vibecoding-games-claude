@@ -47,6 +47,9 @@ Examples:
 | `lean` | PHASE-GATEs only (`/gate-check`) — per-skill gates skipped | **Default** — solo devs and small teams; directors review at milestones only |
 | `solo` | No director gates anywhere | Game jams, prototypes, maximum speed |
 
+> **Solo mode warning**: When solo mode is active, display this warning at the start of each phase:
+> "SOLO MODE: All director gates are SKIPPED. Design inconsistencies, architectural issues, and scope creep won't be caught automatically. Use for game jams and prototypes only."
+
 **Check pattern — apply before every gate spawn:**
 
 ```

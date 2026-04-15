@@ -1,0 +1,46 @@
+# DAG State Template — Copy this when starting a new project
+# The orchestrator creates and maintains this in Engram + disk
+
+project: ""
+type: "game"
+engine: ""                    # godot | unity | unreal
+engine_version: ""
+genre: ""
+pillars: []                   # max 5, from creative-director
+current_phase: "concept"
+phases_completed:
+  concept: null               # observation_id or null
+  systems_design: null
+  technical_setup: null
+  pre_production: null
+  production: null
+  polish: null
+  release: null
+development:
+  total_tasks: 0
+  current_task: 0
+  tasks_completed: []         # [1, 2, 3]
+  tasks_in_progress: []       # [4] — max 1 normally
+  tasks_failed: []            # [{task: 5, attempts: 3, reason: "..."}]
+  current_sprint: 0
+  sprints_completed: []
+  last_save: ""               # ISO timestamp
+certification:
+  release_checklist: null     # observation_id
+  launch_checklist: null      # observation_id
+  playtest_count: 0           # min 3 for Polish phase gate
+publication:
+  git_commit: null
+  deploy_url: null
+# Anti-loop counters (increment only, never reset mid-pipeline)
+phase_gate_retries: 0         # max 2 shared across all phase gates
+dev_consecutive_fails: 0      # max 3 per task, resets on task success
+recertification_cycles: 0     # max 3 NEEDS WORK → fix → re-certify
+evidence_collector_crashes: 0 # max 2, then fall back to code-only QA
+# Review mode
+review_mode: "lean"           # full | lean | solo — default is lean
+# System state
+backup_disk: ""               # path to disk backup
+recovered: false              # true if session recovered after crash/compaction
+qa_mode: "full"               # full | code-only (if Playwright unavailable)
+engram_degraded: false        # true if Engram had failures this session

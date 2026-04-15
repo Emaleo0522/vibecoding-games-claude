@@ -1,34 +1,72 @@
 <p align="center">
-  <h1 align="center">Claude Code Game Studios</h1>
+  <h1 align="center">Vibecoding Games Claude</h1>
   <p align="center">
-    Turn a single Claude Code session into a full game development studio.
+    Turn a single Claude Code session into a full game development studio — with a brain that coordinates everything.
     <br />
-    49 agents. 72 skills. One coordinated AI team.
+    51 agents. 74 skills. 14 hooks. One orchestrator. Persistent memory. Auto-QA. Zero death paths.
   </p>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-49-blueviolet" alt="49 Agents"></a>
-  <a href=".claude/skills"><img src="https://img.shields.io/badge/skills-72-green" alt="72 Skills"></a>
-  <a href=".claude/hooks"><img src="https://img.shields.io/badge/hooks-12-orange" alt="12 Hooks"></a>
+  <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-51-blueviolet" alt="51 Agents"></a>
+  <a href=".claude/skills"><img src="https://img.shields.io/badge/skills-74-green" alt="74 Skills"></a>
+  <a href=".claude/hooks"><img src="https://img.shields.io/badge/hooks-14-orange" alt="14 Hooks"></a>
   <a href=".claude/rules"><img src="https://img.shields.io/badge/rules-11-red" alt="11 Rules"></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/built%20for-Claude%20Code-f5f5f5?logo=anthropic" alt="Built for Claude Code"></a>
-  <a href="https://www.buymeacoffee.com/donchitos3"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20this%20project-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
-  <a href="https://github.com/sponsors/Donchitos"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Support%20this%20project-ea4aaa?logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
 </p>
 
 ---
 
 ## Why This Exists
 
-Building a game solo with AI is powerful — but a single chat session has no structure. No one stops you from hardcoding magic numbers, skipping design docs, or writing spaghetti code. There's no QA pass, no design review, no one asking "does this actually fit the game's vision?"
+Building a game solo with AI is powerful — but a single chat session has no structure, no memory, and no one coordinating the work. You have to remember which command to run next, what failed, and what was decided three sessions ago.
 
-**Claude Code Game Studios** solves this by giving your AI session the structure of a real studio. Instead of one general-purpose assistant, you get 49 specialized agents organized into a studio hierarchy — directors who guard the vision, department leads who own their domains, and specialists who do the hands-on work. Each agent has defined responsibilities, escalation paths, and quality gates.
+**Vibecoding Games Claude** solves this with three layers:
 
-The result: you still make every decision, but now you have a team that asks the right questions, catches mistakes early, and keeps your project organized from first brainstorm to launch.
+1. **Structure** (from CCGS) — 49 specialized agents organized as a real studio: directors, leads, and specialists with clear responsibilities and quality gates.
+2. **A Brain** (new) — A central orchestrator that coordinates everything automatically. It decides what agent works next, tracks progress, handles failures with automatic retries, and saves state so you never lose work.
+3. **Memory** (new) — Persistent memory via Engram that survives compaction, crashes, and session changes. Your project state, decisions, and discoveries are always recoverable.
+
+The result: you make every creative decision, but the system handles the logistics — coordination, QA, retries, memory, and deployment.
+
+> **Based on [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios)** by Donchitos — enhanced with orchestration, persistent memory, automated QA, anti-death-paths, cost tracking, and deployment automation.
 
 ---
+
+## What's New (vs CCGS)
+
+| Feature | CCGS (Original) | Vibecoding Games Claude |
+|---------|-----------------|------------------------|
+| **Coordination** | User runs skills manually | Orchestrator decides and delegates automatically |
+| **Memory** | Files only (`active.md`) | Engram MCP + disk dual-write (survives crashes) |
+| **QA** | Manual verification | `evidence-collector` agent with screenshots |
+| **Failure handling** | User decides on every failure | Auto-retry (max 3) with smart escalation |
+| **Cost tracking** | None | `cost-tracker` hook logs every tool call |
+| **Deployment** | Manual | `/deploy` skill + `deployer` agent |
+| **Protocol duplication** | ~40 lines copied in 49 files | 1 shared `agent-protocol.md` |
+| **Pre-compact** | Dump to stdout | Trigger file + disk snapshot + Engram backup |
+| **Context warnings** | None | `suggest-compact` hook every ~50 tool calls |
+| **Solo mode** | No warning | Explicit warning about skipped quality gates |
+
+### New Agents
+- **`orchestrator`** — Central coordinator (Opus). Never does real work, only delegates.
+- **`evidence-collector`** — QA agent. Takes screenshots, verifies acceptance criteria, returns PASS/FAIL.
+- **`deployer`** — Deployment agent. Publishes to itch.io, Steam, or web.
+
+### New Skills
+- **`/orchestrate`** — Activate full pipeline mode. The orchestrator handles everything.
+- **`/deploy`** — Deploy your game build to a distribution platform.
+
+### New Hooks
+- **`cost-tracker.sh`** — Logs tool usage by category (async, never blocks)
+- **`suggest-compact.sh`** — Warns every ~50 tool calls to compact proactively
+
+### New Docs
+- **`anti-death-paths.md`** — All retry limits, anti-loop mechanisms, and recovery protocols
+- **`engram-drawers.md`** — Which agent reads/writes which memory drawer
+- **`orchestrator-integration.md`** — How new features work with existing CCGS features
+- **`dag-state-template.yaml`** — Template for project state tracking
 
 ## Table of Contents
 

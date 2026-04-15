@@ -73,9 +73,38 @@ mkdir -p "$SESSION_LOG_DIR" 2>/dev/null
 echo "Context compaction occurred at $(date)." \
     >> "$SESSION_LOG_DIR/compaction-log.txt" 2>/dev/null
 
+# --- Write compaction trigger file for Engram dual-write ---
+# The orchestrator's Boot Sequence detects this file and executes
+# dual-write to ensure DAG State survives compaction.
+SNAPSHOT_DIR="$HOME/.claude/snapshots"
+mkdir -p "$SNAPSHOT_DIR" 2>/dev/null || true
+
+TRIGGER_FILE="$SNAPSHOT_DIR/compaction-pending.json"
+cat > "$TRIGGER_FILE" 2>/dev/null <<TRIGGER_EOF
+{
+  "timestamp": "$(date -u +"%Y-%m-%dT%H:%M:%SZ" 2>/dev/null || date +"%Y-%m-%dT%H:%M:%S")",
+  "cwd": "$(pwd)",
+  "state_file": "$STATE_FILE",
+  "reason": "pre-compact hook triggered"
+}
+TRIGGER_EOF
+
+# --- Also save snapshot to disk for Engram migration on next boot ---
+if [ -f "$STATE_FILE" ]; then
+    PIPELINE_DIR=".pipeline"
+    mkdir -p "$PIPELINE_DIR" 2>/dev/null || true
+    cp "$STATE_FILE" "$PIPELINE_DIR/pre-compact-snapshot.md" 2>/dev/null || true
+fi
+
 echo ""
 echo "## Recovery Instructions"
-echo "After compaction, read $STATE_FILE to recover full working context."
+echo "After compaction, the orchestrator's Boot Sequence will:"
+echo "1. Detect compaction-pending.json trigger file"
+echo "2. Execute dual-write (Engram + disk) to restore DAG State"
+echo "3. Read $STATE_FILE to recover full working context"
+echo "4. Continue from the last saved checkpoint"
+echo ""
+echo "If NOT using the orchestrator, read $STATE_FILE manually."
 echo "Then read any files listed above that are being actively worked on."
 echo "=== END SESSION STATE ==="
 

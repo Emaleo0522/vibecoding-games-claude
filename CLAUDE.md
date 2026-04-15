@@ -1,7 +1,19 @@
-# Claude Code Game Studios -- Game Studio Agent Architecture
+# Vibecoding Games Claude — Orchestrated Game Studio
 
-Indie game development managed through 48 coordinated Claude Code subagents.
-Each agent owns a specific domain, enforcing separation of concerns and quality.
+Indie game development managed through 51 coordinated Claude Code subagents
+with a central orchestrator, persistent memory (Engram), automated QA, and anti-death-path architecture.
+
+## Two Modes of Work
+
+| Mode | When to use | How to activate |
+|------|------------|----------------|
+| **Manual** | Individual skills, quick fixes, exploration | Run any `/skill` directly |
+| **Orchestrator** | Full pipeline from concept to release | `/orchestrate my-game` or say "activate pipeline" |
+
+When orchestrator mode is active, it follows the behavior in `agents/orchestrator.md` — 7-phase pipeline, automatic delegation, persistent state tracking, auto-retry on failures.
+
+### Orchestrator Golden Rule
+The orchestrator **NEVER** does real work (no reading code, no writing code, no analysis). It only coordinates. Every inline token is wasted context.
 
 ## Technology Stack
 
